@@ -50,13 +50,15 @@ export async function createProject(req, res, next) {
     } = req.body;
 
     // multer-storage-cloudinary automatically uploads the file and provides the URL in req.file.path
-    const image = req.file ? req.file.path : null;
-
+    // const image = req.file ? req.file.path : null;
+const image = req.files?.image?.[0]?.path || null;
+const video = req.files?.video?.[0]?.path || null;
     const project = await prisma.project.create({
       data: {
         title,
         description,
         image,
+          video,
         github,
         demo,
         featured: featured === "true" || featured === true,
@@ -95,10 +97,16 @@ export async function updateProject(req, res, next) {
     };
 
     // If a new image was uploaded, assign its secure cloud URL directly
-    if (req.file) {
-      data.image = req.file.path;
-    }
+    // if (req.file) {
+    //   data.image = req.file.path;
+    // }
+if (req.files?.image?.[0]) {
+  data.image = req.files.image[0].path;
+}
 
+if (req.files?.video?.[0]) {
+  data.video = req.files.video[0].path;
+}
     const project = await prisma.project.update({
       where: {
         id: req.params.id
