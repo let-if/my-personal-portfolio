@@ -1,217 +1,22 @@
-// import { motion } from "framer-motion";
 
-// import {
-// FaGithub
-// } from "react-icons/fa";
-
-
-// function ProjectModal({project,onClose}){
-
-
-// return(
-
-// <div
-
-// className="
-// fixed
-// inset-0
-// z-50
-// flex
-// items-center
-// justify-center
-// bg-black/70
-// px-6
-// "
-
-// >
-
-
-// <motion.div
-
-// initial={{
-// scale:0.8,
-// opacity:0
-// }}
-
-// animate={{
-// scale:1,
-// opacity:1
-// }}
-
-// className="
-// max-w-2xl
-// rounded-3xl
-// border
-// border-white/10
-// bg-slate-900
-// p-8
-// "
-
-// >
-
-
-// <button
-
-// onClick={onClose}
-
-// className="
-// float-right
-// text-slate-400
-// hover:text-white
-// "
-
-// >
-
-// ✕
-
-
-// </button>
-
-
-
-// <h2
-
-// className="
-// text-3xl
-// font-bold
-// text-white
-// "
-
-// >
-
-// {project.title}
-
-// </h2>
-
-
-
-// <p
-
-// className="
-// mt-5
-// text-slate-400
-// "
-
-// >
-
-// {project.description}
-
-// </p>
-
-
-
-
-// <h3
-
-// className="
-// mt-8
-// font-bold
-// text-white
-// "
-
-// >
-
-// Main Features
-
-// </h3>
-
-
-
-// <ul
-
-// className="
-// mt-4
-// space-y-3
-// text-slate-300
-// "
-
-// >
-
-
-// {
-// project.details.map((item,index)=>(
-
-
-// <li
-
-// key={index}
-
-// >
-
-// ✓ {item}
-
-// </li>
-
-
-// ))
-// }
-
-
-// </ul>
-
-
-
-
-// <div
-
-// className="
-// mt-8
-// flex
-// gap-4
-// "
-
-// >
-
-
-// <a
-
-// href={project.github}
-
-// target="_blank"
-
-// className="
-// flex
-// items-center
-// gap-2
-// rounded-xl
-// bg-cyan-500
-// px-5
-// py-3
-// text-white
-// "
-
-// >
-
-// <FaGithub/>
-
-// View Github
-
-// </a>
-
-
-// </div>
-
-
-
-// </motion.div>
-
-
-// </div>
-
-// );
-
-// }
-
-
-// export default ProjectModal;
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt, FaTimes, FaCheck } from "react-icons/fa";
 
-function ProjectModal({ project, onClose }) {
-  if (!project) return null;
+// function ProjectModal({ project, onClose }) {
+//   if (!project) return null;
+//   const videoUrl = project.video || null;
+//   // Handle ESC key press to dismiss modal
+//   useEffect(() => {
+//     const handleKeyDown = (e) => {
+//       if (e.key === "Escape") onClose();
+//     };
+//     window.addEventListener("keydown", handleKeyDown);
+//     return () => window.removeEventListener("keydown", handleKeyDown);
+//   }, [onClose]);
 
-  // Handle ESC key press to dismiss modal
+//   return (
+function ProjectModal({ project, onClose }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -219,6 +24,10 @@ function ProjectModal({ project, onClose }) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
+
+  if (!project) return null;
+
+  const videoUrl = project.video || null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -240,9 +49,7 @@ function ProjectModal({ project, onClose }) {
         exit={{ scale: 0.92, opacity: 0, y: 20 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="
-          group relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl
-          border border-cyan-500/30 bg-[#080f1e]/95 p-6 shadow-[0_0_50px_rgba(0,240,255,0.15)]
-          backdrop-blur-2xl sm:p-8
+                    group relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl
         "
       >
         {/* TACTICAL HUD CORNER BRACKETS */}
@@ -274,7 +81,20 @@ function ProjectModal({ project, onClose }) {
             <FaTimes size={13} />
           </button>
         </div>
-
+        {/* PROJECT VIDEO */}
+        {videoUrl && (
+          <div className="mt-5 overflow-hidden rounded-2xl border border-cyan-500/20 bg-black">
+            <div className="aspect-video w-full">
+              <video
+                src={videoUrl}
+                controls
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </div>
+        )}
         {/* TITLE & DESCRIPTION */}
         <div className="mt-5">
           <h2 className="font-['Orbitron'] text-2xl font-black tracking-wide text-white sm:text-3xl">
